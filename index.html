@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#020711" />
+  <title>JARVIS — AI Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <main class="hud">
+    <header class="topbar panel-line">
+      <div class="system-state"><span class="status-dot"></span><span>SYSTEM ONLINE</span><small>VERSION 1.0.0</small></div>
+      <div class="brand"><span>J</span><span>A</span><span>R</span><span>V</span><span>I</span><span>S</span><em>AI ASSISTANT</em></div>
+      <div class="clock"><strong id="clock">00:00:00</strong><span id="date">-- --- ----</span></div>
+    </header>
+
+    <section class="dashboard">
+      <aside class="left-column">
+        <section class="panel voice-panel">
+          <div class="panel-title">VOICE STATUS <span class="live">LIVE</span></div>
+          <div class="waveform" id="waveform"></div>
+          <div class="listening" id="listening">STANDBY</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">SYSTEM OVERVIEW</div>
+          <div class="metrics">
+            <div><span>CPU</span><div class="bar"><i id="cpuBar"></i></div><b id="cpu">--%</b></div>
+            <div><span>MEMORY</span><div class="bar"><i id="ramBar"></i></div><b id="ram">--%</b></div>
+            <div><span>NETWORK</span><div class="bar"><i id="netBar"></i></div><b id="net">ONLINE</b></div>
+          </div>
+        </section>
+
+        <section class="panel quick-panel">
+          <div class="panel-title">QUICK ACCESS</div>
+          <div class="quick-grid">
+            <button data-action="open" data-url="https://www.google.com">◉<span>Google</span></button>
+            <button data-action="open" data-url="https://www.youtube.com">▶<span>YouTube</span></button>
+            <button data-action="open" data-url="https://github.com">⌘<span>GitHub</span></button>
+            <button data-action="open" data-url="https://openai.com">AI<span>OpenAI</span></button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="core-area">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+        <div class="core-glow"></div>
+        <button class="core" id="micButton" aria-label="Activate JARVIS voice input">
+          <span class="core-ring ring-1"></span><span class="core-ring ring-2"></span>
+          <span class="core-text">JARVIS</span><span class="core-sub">TAP TO SPEAK</span>
+          <span class="core-pulse"></span>
+        </button>
+        <div class="core-status"><span class="status-dot"></span><span id="coreStatus">AWAITING COMMAND</span></div>
+        <div class="command-box">
+          <span class="command-icon">⌁</span>
+          <input id="commandInput" type="text" placeholder="How can I help you, Sir?" autocomplete="off" />
+          <button id="sendButton">↗</button>
+        </div>
+      </section>
+
+      <aside class="right-column">
+        <section class="panel status-panel">
+          <div class="panel-title">JARVIS STATUS</div>
+          <div class="status-list">
+            <div><span class="mini-core"></span><label>AI CORE</label><b>ONLINE</b></div>
+            <div><span class="mini-core"></span><label>VOICE MODULE</label><b>READY</b></div>
+            <div><span class="mini-core"></span><label>COMMAND SYSTEM</label><b>READY</b></div>
+            <div><span class="mini-core"></span><label>NETWORK</label><b>CONNECTED</b></div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title">TODAY'S SCHEDULE</div>
+          <div class="schedule">
+            <div><time>07:00</time><span>Morning routine</span></div>
+            <div><time>09:00</time><span>Work / Study</span></div>
+            <div><time>14:00</time><span>Project work</span></div>
+            <div><time>19:30</time><span>Revision</span></div>
+            <div><time>22:30</time><span>Wind down</span></div>
+          </div>
+        </section>
+
+        <section class="panel reminders">
+          <div class="panel-title">REMINDERS <button id="addReminder">+</button></div>
+          <div id="reminderList">
+            <div><span class="check"></span><span>Stay focused</span></div>
+            <div><span class="check"></span><span>Drink water</span></div>
+            <div><span class="check"></span><span>Review today's progress</span></div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="footer panel-line">
+      <span>● ALL SYSTEMS OPERATIONAL</span>
+      <nav><button class="active">⌂</button><button>⌘</button><button>◈</button><button>▱</button><button>⚙</button></nav>
+      <span>CONNECTED ●</span>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
